@@ -1,0 +1,14 @@
+# we need to poin to blue for first time.
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+spec:
+  selector:
+    purpose: blue-green
+    project: roboshop
+    color: blue
+  ports:
+    - protocol: TCP
+      port: 80 # service port
+      targetPort: 80 # container port
